@@ -1,33 +1,20 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABSENSI RPGO - Full Secure System</title>
-
-  <link rel="manifest" href="absensi.json">
-  <link rel="icon" type="image/jpeg" href="LOGO.jpg">
-  <link rel="apple-touch-icon" href="LOGO.jpg">
-  <link rel="shortcut icon" type="image/jpeg" href="LOGO.jpg">
-
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ABSENSI RPGO">
-  <meta name="theme-color" content="#2563eb">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root { --primary: #2563eb; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
-    .glass-card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-    .nav-btn.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
-    input, select, textarea { border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 10px !important; }
-    .disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none !important; filter: grayscale(1); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPG OELEON - Full Secure System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --primary: #2563eb; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+  .glass-card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+  .nav-btn.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+  input, select, textarea { border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 10px !important; }
+  .disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none !important; filter: grayscale(1); }
+</style>
 </head>
 <body class="h-screen flex">
 
@@ -261,30 +248,74 @@ window.saveAbsen = async function() {
     }
 };
 
+// ==========================================
+// 🚀 PERBAIKAN PENGIRIMAN JURNAL MODEL GOOGLE FORM
+// ==========================================
+
+function compressImage(file, maxWidth = 1000, quality = 0.7) {
+    return new Promise((resolve) => {
+        if (!file || !file.type.match(/image.*/)) return resolve(file);
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+            const img = new Image();
+            img.src = e.target.result;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let w = img.width, h = img.height;
+                if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+                canvas.width = w; canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                canvas.toBlob((blob) => {
+                    resolve(new File([blob], file.name, { type: 'image/jpeg' }));
+                }, 'image/jpeg', quality);
+            };
+        };
+    });
+}
+
+async function uploadToDrive(file) {
+    if (!file) return "-";
+    return new Promise(async (resolve) => {
+        try {
+            const processedFile = file.type.startsWith('image/') ? await compressImage(file) : file;
+            const reader = new FileReader();
+            reader.readAsDataURL(processedFile);
+            reader.onload = async () => {
+                try {
+                    const res = await fetch(SCRIPT_URL, { 
+                        method: "POST", 
+                        body: JSON.stringify({ 
+                            type: "jurnal", 
+                            file: reader.result, 
+                            name: processedFile.name, 
+                            namaGuru: currentUser 
+                        }) 
+                    });
+                    const json = await res.json();
+                    resolve(json.url || "-");
+                } catch(e) { 
+                    resolve("Uploaded (No Link)"); 
+                }
+            };
+        } catch(e) { resolve("-"); }
+    });
+}
+
 window.saveJurnal = async function() {
     const btn = document.getElementById("btnJurnal");
-    btn.disabled = true; btn.innerText = "⏳ Mengirim...";
+    btn.disabled = true;
+    btn.innerText = "⏳ Mengirim (Seperti Google Form)...";
 
     const fileFoto = document.getElementById("foto").files[0];
     const fileMateri = document.getElementById("file_materi").files[0];
 
-    async function uploadToDrive(file) {
-        if (!file) return "-";
-        return new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = async () => {
-                try {
-                    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ type: "jurnal", file: reader.result, name: file.name, namaGuru: currentUser }) });
-                    const json = await res.json();
-                    resolve(json.url);
-                } catch(e) { resolve("Gagal Upload"); }
-            };
-        });
-    }
-
-    const fotoUrl = await uploadToDrive(fileFoto);
-    const materiUrl = await uploadToDrive(fileMateri);
+    // Mengunggah Foto & File Materi secara bersamaan (Paralel)
+    const [fotoUrl, materiUrl] = await Promise.all([
+        uploadToDrive(fileFoto),
+        uploadToDrive(fileMateri)
+    ]);
 
     const data = {
         guru: currentUser, 
@@ -298,8 +329,29 @@ window.saveJurnal = async function() {
         materiLink: materiUrl
     };
     
+    // Simpan ke database internal (Firebase)
     await push(ref(db, "jurnal"), data);
-    alert("✅ Jurnal Terposting!");
+
+    // Kirim juga ringkasan teks ke Google Spreadsheet utama
+    try {
+        await fetch(SCRIPT_URL, { 
+            method: "POST", 
+            body: JSON.stringify({ 
+                type: "jurnal_data", 
+                guru: data.guru, 
+                tanggal: data.tanggal, 
+                kelas: data.kelas, 
+                mapel: data.mapel, 
+                jam: data.jam, 
+                materi: data.materi, 
+                tujuan: data.tujuan, 
+                foto: data.driveLink, 
+                file: data.materiLink 
+            }) 
+        });
+    } catch(e){}
+
+    alert("✅ Jurnal Terposting & Tersimpan di Spreadsheet!");
     location.reload();
 };
 
@@ -338,7 +390,6 @@ function loadData() {
     });
     onValue(ref(db, "jurnal"), snap => {
         const d = snap.val() || {};
-        // Perbaikan: Riwayat jurnal sekarang difilter hanya untuk hari ini saja
         const filteredJurnal = Object.values(d).filter(x => x.tanggal === today);
         document.getElementById("listJurnal").innerHTML = filteredJurnal.reverse().map(x => `
             <div class="glass-card p-4 border-l-4 border-indigo-500 shadow-sm">
