@@ -15,6 +15,8 @@
   <meta name="theme-color" content="#0f172a">
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Library Excel (SheetJS) untuk Backup & Upload Data Siswa -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   
   <style>
@@ -24,7 +26,7 @@
     input, select, textarea { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; padding: 10px !important; width: 100%; font-size: 14px; background-color: #ffffff; }
     input:focus, select:focus, textarea:focus { border-color: #2563eb !important; outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
 
-    /* === STYLE SIDEBAR & MENU BARU === */
+    /* === STYLE SIDEBAR & MENU === */
     #sidebarMenu {
       background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
       border-right: 1px solid rgba(99, 102, 241, 0.3);
@@ -59,6 +61,31 @@
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.25);
       box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.55);
+    }
+
+    /* Tab Kelas Pill */
+    .kelas-pill {
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .kelas-pill:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+    .kelas-pill.active {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.4);
     }
 
     #cam-container { position: fixed; bottom: 20px; right: 20px; width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 3px solid #2563eb; z-index: 100; background: #000; display: none; }
@@ -172,6 +199,10 @@
             <div id="menu-pr-ujian" onclick="showTab('tab-pr-ujian')" class="nav-link hidden">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
                 Link G-Form (Soal)
+            </div>
+            <div id="menu-pr-backup" onclick="showTab('tab-pr-backup')" class="nav-link hidden">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                Backup & Excel
             </div>
             <div id="menu-pr-monitoring" onclick="showTab('tab-pr-monitoring')" class="nav-link hidden">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -293,42 +324,80 @@
                 </div>
             </div>
 
-            <!-- TAB: PR BIODATA -->
+            <!-- TAB: PR BIODATA (PER KELAS) -->
             <div id="tab-pr-biodata" class="tab-content hidden space-y-6">
                 <div class="glass p-6 border-t-4 border-blue-600">
-                    <h3 class="font-bold mb-4 text-slate-700 uppercase text-sm">👥 Pengelolaan Pas Foto & Biodata Peserta</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-6">
+                    <h3 class="font-bold mb-4 text-slate-700 uppercase text-sm">👥 Pengelolaan Pas Foto & Biodata Peserta (Per Kelas)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-6 gap-3 mb-5">
+                        <select id="s_kelas"></select>
                         <input type="text" id="s_no" placeholder="No. Peserta">
                         <input type="text" id="s_nama" placeholder="Nama Lengkap">
                         <input type="text" id="s_pass" placeholder="Password">
                         <input type="text" id="s_foto" placeholder="Link Foto (Opsional)">
-                        <button onclick="addSiswa()" class="bg-blue-600 text-white font-bold rounded-lg text-xs uppercase">SIMPAN</button>
+                        <button onclick="addSiswa()" class="bg-blue-600 text-white font-bold rounded-lg text-xs uppercase py-2.5">SIMPAN</button>
                     </div>
-                    <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl mb-4">
-                        <h4 class="font-bold text-xs text-slate-700 uppercase">Daftar Siswa Terdaftar Terverifikasi</h4>
-                        <button onclick="printKartu()" class="bg-emerald-600 text-white px-5 py-2 rounded-xl text-[10px] font-bold uppercase">🖨️ Cetak Kartu Massal</button>
+
+                    <!-- Tab Filter Per Kelas (Otomatis sesuai jenjang SD/SMP/SMA) -->
+                    <div id="tabsKelasBiodata" class="flex flex-wrap gap-2 mb-4 pb-3 border-b border-slate-100"></div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 p-4 rounded-xl mb-4">
+                        <h4 class="font-bold text-xs text-slate-700 uppercase">Daftar Siswa Terdaftar <span id="labelFilterKelasBiodata" class="text-blue-600">(Semua Kelas)</span></h4>
+                        <button onclick="printKartu()" class="bg-emerald-600 text-white px-5 py-2 rounded-xl text-[10px] font-bold uppercase shadow">🖨️ Cetak Kartu Massal</button>
                     </div>
-                    <div class="overflow-x-auto max-h-[400px]">
+                    <div class="overflow-x-auto max-h-[420px]">
                         <table class="w-full text-xs text-left">
-                            <thead class="bg-slate-100 uppercase sticky top-0"><tr><th class="p-3">Lembaga</th><th class="p-3">No. Peserta</th><th class="p-3">Nama</th><th class="p-3">Pass</th><th class="p-3">Foto</th><th class="p-3">Aksi</th></tr></thead>
+                            <thead class="bg-slate-100 uppercase sticky top-0">
+                                <tr><th class="p-3">Lembaga</th><th class="p-3">Kelas</th><th class="p-3">No. Peserta</th><th class="p-3">Nama</th><th class="p-3">Pass</th><th class="p-3">Foto</th><th class="p-3">Aksi</th></tr>
+                            </thead>
                             <tbody id="listSiswaTable"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB: PR LINK UJIAN -->
+            <!-- TAB: PR LINK UJIAN (PER KELAS) -->
             <div id="tab-pr-ujian" class="tab-content hidden space-y-6">
                 <div class="glass p-6 border-t-4 border-purple-600">
-                    <h3 class="font-bold mb-4 text-slate-700 uppercase text-sm">🔗 Publikasi Google Form & Aktivasi Token</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-6">
-                        <input type="text" id="exam_kelas" placeholder="Kelas">
+                    <h3 class="font-bold mb-4 text-slate-700 uppercase text-sm">🔗 Publikasi Google Form & Aktivasi Token (Per Kelas)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-5">
+                        <select id="exam_kelas"></select>
                         <input type="text" id="exam_mapel" placeholder="Mata Pelajaran">
                         <input type="text" id="exam_link" placeholder="Link G-Form">
                         <input type="text" id="exam_token" placeholder="Token Ujian">
-                        <button onclick="saveExam()" class="bg-purple-600 text-white font-bold rounded-lg text-xs uppercase">PUBLISH</button>
+                        <button onclick="saveExam()" class="bg-purple-600 text-white font-bold rounded-lg text-xs uppercase py-2.5">PUBLISH</button>
                     </div>
+
+                    <!-- Tab Filter Per Kelas Soal -->
+                    <div id="tabsKelasUjian" class="flex flex-wrap gap-2 mb-5 pb-3 border-b border-slate-100"></div>
+
                     <div id="adminExamList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- TAB: PR BACKUP & UPLOAD EXCEL -->
+            <div id="tab-pr-backup" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Backup Excel -->
+                    <div class="glass p-6 border-t-4 border-emerald-600 space-y-4">
+                        <h3 class="font-bold text-slate-800 uppercase text-sm">📥 Backup Data Siswa ke Excel (.xlsx)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Unduh seluruh data siswa sekolah Anda (No. Peserta, Nama, Kelas, Password, Link Foto) dalam bentuk file Excel yang rapi agar data aman dan tidak hilang.</p>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button onclick="downloadBackupExcel()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase shadow transition">Download Backup Excel</button>
+                            <button onclick="downloadTemplateExcel()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-xs uppercase border border-slate-300 transition">Download Template</button>
+                        </div>
+                    </div>
+
+                    <!-- Upload Excel -->
+                    <div class="glass p-6 border-t-4 border-blue-600 space-y-4">
+                        <h3 class="font-bold text-slate-800 uppercase text-sm">📤 Upload / Import Data Siswa dari Excel</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Pilih file Excel (`.xlsx` / `.xls`) sesuai kolom: <b>NO_PESERTA, NAMA, KELAS, PASSWORD, FOTO</b>. Data akan otomatis masuk ke kelas masing-masing.</p>
+                        <input type="file" id="fileExcelUpload" accept=".xlsx,.xls,.csv" class="bg-slate-50 text-xs">
+                        <button onclick="uploadExcelSiswa()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase shadow transition">Import Data Sekarang</button>
+                    </div>
+                </div>
+                <div class="glass p-5 border-l-4 border-amber-500 bg-amber-50/40">
+                    <p class="text-xs font-bold text-amber-800 uppercase mb-1">ℹ️ Catatan Format Kelas</p>
+                    <p id="hintFormatKelas" class="text-xs text-slate-600">Gunakan penamaan kelas sesuai jenjang sekolah Anda agar siswa otomatis terkelompokkan di tab kelas yang benar.</p>
                 </div>
             </div>
 
@@ -366,7 +435,10 @@
 
             <!-- KONTEN SISWA PESERTA -->
             <div id="siswaSection" class="hidden">
-                <h3 class="text-xl font-bold mb-6 text-slate-700 border-b pb-3 uppercase tracking-wide">Ujian Aktif Tersedia</h3>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b pb-3">
+                    <h3 class="text-xl font-bold text-slate-700 uppercase tracking-wide">Ujian Aktif Tersedia</h3>
+                    <span id="badgeKelasSiswa" class="text-xs font-bold bg-blue-100 text-blue-700 px-3 py-1 rounded-full uppercase"></span>
+                </div>
                 <div id="gridUjianSiswa" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
 
@@ -412,6 +484,13 @@ let currentFolderFoto = "";
 let isExamRunning = false;
 let currentUserData = null; 
 let currentMonitorKey = null;
+
+// State filter per kelas (Khusus Proktor)
+let activeKelasBiodata = "SEMUA";
+let activeKelasUjian = "SEMUA";
+let cacheSiswaProktor = [];
+let cacheExamsProktor = [];
+
 let nomorRuang = localStorage.getItem("nomor_ruang_ujian");
 let urlSekarang = window.location.href;
 
@@ -424,6 +503,19 @@ if (!urlSekarang.includes("?")) {
     window.location.href = urlSekarang + "?" + nomorRuang;
 } else {
     nomorRuang = urlSekarang.split("?")[1] || "default";
+}
+
+// Helper daftar kelas otomatis sesuai satuan pendidikan
+function getKelasByLembaga(lembaga) {
+    const l = String(lembaga || "").toUpperCase();
+    if (l === "SD") return ["1", "2", "3", "4", "5", "6"];
+    if (l === "SMP") return ["7", "8", "9"];
+    if (l === "SMA") return ["X", "XI", "XII"];
+    return ["1", "2", "3", "4", "5", "6"];
+}
+
+function normKelas(k) {
+    return String(k || "").trim().toUpperCase().replace(/^KELAS\s+/i, "");
 }
 
 window.showTab = function(tabId) {
@@ -502,7 +594,7 @@ window.prosesLogin = async function() {
     
     if(foundSiswa) { 
         currentUserData = foundSiswa; currentUserData.role = "siswa";
-        renderUI(foundSiswa.nama, foundSiswa.lembaga, "siswa"); 
+        renderUI(foundSiswa.nama, foundSiswa.lembaga + (foundSiswa.kelas ? " - KELAS " + foundSiswa.kelas : ""), "siswa"); 
     } else { 
         alert("Otoritas akun tidak valid!"); 
     }
@@ -525,13 +617,17 @@ function renderUI(nama, lembaga, role) {
     } else if(role === "proktor") {
         document.getElementById("menu-pr-biodata").classList.remove("hidden");
         document.getElementById("menu-pr-ujian").classList.remove("hidden");
+        document.getElementById("menu-pr-backup").classList.remove("hidden");
         document.getElementById("menu-pr-monitoring").classList.remove("hidden");
         document.getElementById("menu-pr-pengaturan").classList.remove("hidden");
+        setupProktorKelasUI();
         showTab('tab-pr-biodata');
         loadProktorData();
     } else {
         document.getElementById("sidebarMenu").classList.add("hidden");
         document.getElementById("siswaSection").classList.remove("hidden");
+        const kLabel = normKelas(currentUserData.kelas);
+        document.getElementById("badgeKelasSiswa").innerText = `${currentUserData.lembaga} • ${kLabel ? 'KELAS ' + kLabel : 'SEMUA KELAS'}`;
         loadSiswaExams();
     }
 }
@@ -611,42 +707,103 @@ window.loadMonitoringDataSA = () => {
     });
 };
 
-// ===== PROKTOR FUNCTIONS =====
+// ===== PROKTOR FUNCTIONS (PER KELAS + EXCEL) =====
+function setupProktorKelasUI() {
+    const lemb = currentUserData.lembaga;
+    const daftarKelas = getKelasByLembaga(lemb);
+
+    // Dropdown input siswa & ujian
+    const optHtml = daftarKelas.map(k => `<option value="${k}">KELAS ${k}</option>`).join("");
+    document.getElementById("s_kelas").innerHTML = optHtml;
+    document.getElementById("exam_kelas").innerHTML = optHtml;
+
+    // Hint format kelas di menu Backup & Excel
+    document.getElementById("hintFormatKelas").innerHTML =
+        `Untuk jenjang <b>${lemb}</b>, gunakan nilai kolom <b>KELAS</b>: <b>${daftarKelas.join(", ")}</b>.`;
+
+    // Render tombol tab filter per kelas
+    renderKelasTabs();
+}
+
+function renderKelasTabs() {
+    const daftarKelas = getKelasByLembaga(currentUserData.lembaga);
+
+    const biodataTabs = `<button onclick="pilihKelasBiodata('SEMUA')" class="kelas-pill ${activeKelasBiodata === 'SEMUA' ? 'active' : ''}">SEMUA KELAS</button>` +
+        daftarKelas.map(k => `<button onclick="pilihKelasBiodata('${k}')" class="kelas-pill ${activeKelasBiodata === k ? 'active' : ''}">KELAS ${k}</button>`).join("");
+    document.getElementById("tabsKelasBiodata").innerHTML = biodataTabs;
+
+    const ujianTabs = `<button onclick="pilihKelasUjian('SEMUA')" class="kelas-pill ${activeKelasUjian === 'SEMUA' ? 'active' : ''}">SEMUA KELAS</button>` +
+        daftarKelas.map(k => `<button onclick="pilihKelasUjian('${k}')" class="kelas-pill ${activeKelasUjian === k ? 'active' : ''}">KELAS ${k}</button>`).join("");
+    document.getElementById("tabsKelasUjian").innerHTML = ujianTabs;
+}
+
+window.pilihKelasBiodata = (kelas) => {
+    activeKelasBiodata = kelas;
+    document.getElementById("labelFilterKelasBiodata").innerText = kelas === "SEMUA" ? "(Semua Kelas)" : `(Kelas ${kelas})`;
+    if(kelas !== "SEMUA") document.getElementById("s_kelas").value = kelas;
+    renderKelasTabs();
+    renderTableSiswaProktor();
+};
+
+window.pilihKelasUjian = (kelas) => {
+    activeKelasUjian = kelas;
+    if(kelas !== "SEMUA") document.getElementById("exam_kelas").value = kelas;
+    renderKelasTabs();
+    renderGridExamsProktor();
+};
+
+function renderTableSiswaProktor() {
+    let h = "";
+    cacheSiswaProktor.forEach(({ k, s }) => {
+        const kSiswa = normKelas(s.kelas);
+        if(activeKelasBiodata !== "SEMUA" && kSiswa !== activeKelasBiodata) return;
+        h += `<tr class="border-b hover:bg-slate-50">
+            <td class="p-3 font-bold text-blue-600">${s.lembaga}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold text-[10px]">${kSiswa ? 'KELAS ' + kSiswa : '-'}</span></td>
+            <td class="p-3 font-mono">${s.noPeserta}</td>
+            <td class="p-3 font-semibold">${s.nama}</td>
+            <td class="p-3 text-slate-500">${s.password}</td>
+            <td class="p-3 text-xs">${s.foto ? '✅ Custom' : '📷 Auto'}</td>
+            <td class="p-3"><button onclick="hapusRef('siswa_cbt/${k}')" class="text-red-500 font-bold hover:underline">Hapus</button></td>
+        </tr>`;
+    });
+    document.getElementById("listSiswaTable").innerHTML = h || `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada data siswa di kelas ini.</td></tr>`;
+}
+
+function renderGridExamsProktor() {
+    let h = "";
+    cacheExamsProktor.forEach(({ k, e }) => {
+        const kExam = normKelas(e.kelas);
+        if(activeKelasUjian !== "SEMUA" && kExam !== activeKelasUjian) return;
+        h += `<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between items-start">
+                <span class="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded">KELAS ${kExam || 'UMUM'}</span>
+                <button onclick="hapusRef('exams_cbt/${k}')" class="text-red-500 text-xs font-bold">Hapus</button>
+            </div>
+            <h4 class="font-bold text-slate-800 text-sm">${e.mapel}</h4>
+            <p class="text-[11px] font-mono text-slate-500">TOKEN: <b class="text-blue-600">${e.token}</b></p>
+        </div>`;
+    });
+    document.getElementById("adminExamList").innerHTML = h || `<p class="text-slate-400 text-xs col-span-full py-4">Belum ada link soal untuk kelas ini.</p>`;
+}
+
 function loadProktorData() {
     const lemb = currentUserData.lembaga;
 
     onValue(ref(db, "siswa_cbt"), snap => {
-        let h = "";
+        cacheSiswaProktor = [];
         Object.entries(snap.val() || {}).forEach(([k, s]) => {
-            if(s.lembaga === lemb) {
-                h += `<tr class="border-b hover:bg-slate-50">
-                    <td class="p-3 font-bold text-blue-600">${s.lembaga}</td>
-                    <td class="p-3 font-mono">${s.noPeserta}</td>
-                    <td class="p-3 font-semibold">${s.nama}</td>
-                    <td class="p-3 text-slate-500">${s.password}</td>
-                    <td class="p-3 text-xs">${s.foto ? '✅ Custom' : '📷 Auto'}</td>
-                    <td class="p-3"><button onclick="hapusRef('siswa_cbt/${k}')" class="text-red-500 font-bold hover:underline">Hapus</button></td>
-                </tr>`;
-            }
+            if(s.lembaga === lemb) cacheSiswaProktor.push({ k, s });
         });
-        document.getElementById("listSiswaTable").innerHTML = h;
+        renderTableSiswaProktor();
     });
 
     onValue(ref(db, "exams_cbt"), snap => {
-        let h = "";
+        cacheExamsProktor = [];
         Object.entries(snap.val() || {}).forEach(([k, e]) => {
-            if(e.lembaga === lemb) {
-                h += `<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
-                    <div class="flex justify-between items-start">
-                        <span class="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded">${e.kelas || 'UMUM'}</span>
-                        <button onclick="hapusRef('exams_cbt/${k}')" class="text-red-500 text-xs font-bold">Hapus</button>
-                    </div>
-                    <h4 class="font-bold text-slate-800 text-sm">${e.mapel}</h4>
-                    <p class="text-[11px] font-mono text-slate-500">TOKEN: <b class="text-blue-600">${e.token}</b></p>
-                </div>`;
-            }
+            if(e.lembaga === lemb) cacheExamsProktor.push({ k, e });
         });
-        document.getElementById("adminExamList").innerHTML = h;
+        renderGridExamsProktor();
     });
 
     onValue(ref(db, "monitoring_cbt"), snap => {
@@ -678,12 +835,13 @@ function loadProktorData() {
 }
 
 window.addSiswa = () => {
+    const kelas = normKelas(document.getElementById("s_kelas").value);
     const noPeserta = document.getElementById("s_no").value.trim().toUpperCase();
     const nama = document.getElementById("s_nama").value.trim().toUpperCase();
     const password = document.getElementById("s_pass").value.trim();
     const foto = document.getElementById("s_foto").value.trim();
     if(!noPeserta || !nama || !password) return alert("Lengkapi No. Peserta, Nama, dan Password!");
-    push(ref(db, "siswa_cbt"), { noPeserta, nama, password, foto, lembaga: currentUserData.lembaga });
+    push(ref(db, "siswa_cbt"), { kelas, noPeserta, nama, password, foto, lembaga: currentUserData.lembaga });
     document.getElementById("s_no").value = "";
     document.getElementById("s_nama").value = "";
     document.getElementById("s_pass").value = "";
@@ -691,17 +849,85 @@ window.addSiswa = () => {
 };
 
 window.saveExam = () => {
-    const kelas = document.getElementById("exam_kelas").value.trim().toUpperCase();
+    const kelas = normKelas(document.getElementById("exam_kelas").value);
     const mapel = document.getElementById("exam_mapel").value.trim().toUpperCase();
     const link = document.getElementById("exam_link").value.trim();
     const token = document.getElementById("exam_token").value.trim().toUpperCase();
     if(!mapel || !link || !token) return alert("Lengkapi Mapel, Link G-Form, dan Token!");
     push(ref(db, "exams_cbt"), { kelas, mapel, link, token, lembaga: currentUserData.lembaga });
-    document.getElementById("exam_kelas").value = "";
     document.getElementById("exam_mapel").value = "";
     document.getElementById("exam_link").value = "";
     document.getElementById("exam_token").value = "";
-    alert("Link ujian berhasil dipublikasikan!");
+    alert(`Link ujian ${mapel} untuk Kelas ${kelas} berhasil dipublikasikan!`);
+};
+
+// ===== BACKUP & UPLOAD EXCEL (KHUSUS PROKTOR) =====
+window.downloadBackupExcel = () => {
+    if(cacheSiswaProktor.length === 0) return alert("Belum ada data siswa untuk dibackup!");
+    const rows = cacheSiswaProktor.map(({ s }) => ({
+        NO_PESERTA: s.noPeserta || "",
+        NAMA: s.nama || "",
+        KELAS: normKelas(s.kelas),
+        PASSWORD: s.password || "",
+        FOTO: s.foto || "",
+        LEMBAGA: s.lembaga || currentUserData.lembaga
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Data Siswa");
+    const tgl = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(wb, `Backup_Siswa_${currentUserData.lembaga}_${tgl}.xlsx`);
+};
+
+window.downloadTemplateExcel = () => {
+    const contohKelas = getKelasByLembaga(currentUserData.lembaga)[0];
+    const rows = [
+        { NO_PESERTA: "01-001", NAMA: "CONTOH NAMA SISWA", KELAS: contohKelas, PASSWORD: "123", FOTO: "" }
+    ];
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template");
+    XLSX.writeFile(wb, `Template_Upload_Siswa_${currentUserData.lembaga}.xlsx`);
+};
+
+window.uploadExcelSiswa = () => {
+    const fileInput = document.getElementById("fileExcelUpload");
+    const file = fileInput.files[0];
+    if(!file) return alert("Pilih file Excel terlebih dahulu!");
+
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const json = XLSX.utils.sheet_to_json(sheet);
+
+            if(json.length === 0) return alert("File Excel kosong!");
+
+            let jumlah = 0;
+            for (const row of json) {
+                const noPeserta = String(row.NO_PESERTA || row.noPeserta || row["No. Peserta"] || "").trim().toUpperCase();
+                const nama = String(row.NAMA || row.nama || row["Nama Lengkap"] || "").trim().toUpperCase();
+                const kelas = normKelas(row.KELAS || row.kelas || getKelasByLembaga(currentUserData.lembaga)[0]);
+                const password = String(row.PASSWORD || row.password || "").trim();
+                const foto = String(row.FOTO || row.foto || "").trim();
+
+                if(noPeserta && nama && password) {
+                    await push(ref(db, "siswa_cbt"), {
+                        noPeserta, nama, kelas, password, foto,
+                        lembaga: currentUserData.lembaga
+                    });
+                    jumlah++;
+                }
+            }
+            fileInput.value = "";
+            alert(`Berhasil mengimport ${jumlah} data siswa ke kelas masing-masing!`);
+        } catch (err) {
+            alert("Gagal membaca file Excel: " + err.message);
+        }
+    };
+    reader.readAsArrayBuffer(file);
 };
 
 window.saveAdministrasi = () => {
@@ -724,7 +950,7 @@ window.printKartu = async () => {
     const siswaSnap = await get(ref(db, "siswa_cbt"));
     let html = "";
     Object.values(siswaSnap.val() || {}).forEach(s => {
-        if(s.lembaga === lemb) {
+        if(s.lembaga === lemb && (activeKelasBiodata === "SEMUA" || normKelas(s.kelas) === activeKelasBiodata)) {
             const fotoUrl = s.foto || (currentFolderFoto ? (currentFolderFoto.endsWith('/') ? currentFolderFoto : currentFolderFoto + '/') + s.noPeserta + ".jpg" : "");
             html += `<div class="card-print" style="border:2px solid #000; padding:12px; width:48%; float:left; margin:1%; font-family:Arial,sans-serif; background:#fff; box-sizing:border-box;">
                 <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:8px;">
@@ -734,6 +960,7 @@ window.printKartu = async () => {
                 <table style="font-size:10px; width:100%;">
                     <tr><td width="35%">No. Peserta</td><td>: <b>${s.noPeserta}</b></td></tr>
                     <tr><td>Nama</td><td>: <b>${s.nama}</b></td></tr>
+                    <tr><td>Kelas</td><td>: <b>${normKelas(s.kelas) || '-'}</b></td></tr>
                     <tr><td>Password</td><td>: <b>${s.password}</b></td></tr>
                 </table>
                 <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px;">
@@ -754,22 +981,25 @@ window.printKartu = async () => {
     setTimeout(() => { window.print(); pa.classList.add("hidden"); }, 500);
 };
 
-// ===== SISWA FUNCTIONS =====
+// ===== SISWA FUNCTIONS (FILTER SOAL HANYA UNTUK KELAS SISWA TERSEBUT) =====
 function loadSiswaExams() {
+    const kelasSiswa = normKelas(currentUserData.kelas);
     onValue(ref(db, "exams_cbt"), snap => {
         let h = "";
         Object.entries(snap.val() || {}).forEach(([k, e]) => {
-            if(e.lembaga === currentUserData.lembaga) {
+            const kelasExam = normKelas(e.kelas);
+            // Hanya tampilkan soal untuk satuan pendidikan & kelas siswa yang login
+            if(e.lembaga === currentUserData.lembaga && kelasExam === kelasSiswa) {
                 h += `<div class="glass p-6 border-t-4 border-blue-600 flex flex-col justify-between">
                     <div>
-                        <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full">${e.kelas || 'UMUM'}</span>
+                        <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full">KELAS ${kelasExam}</span>
                         <h4 class="font-bold text-lg text-slate-800 mt-3">${e.mapel}</h4>
                     </div>
                     <button onclick='bukaModalToken(${JSON.stringify(e)})' class="mt-6 w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow">KERJAKAN UJIAN</button>
                 </div>`;
             }
         });
-        document.getElementById("gridUjianSiswa").innerHTML = h || `<p class="text-slate-400 text-sm">Belum ada ujian aktif.</p>`;
+        document.getElementById("gridUjianSiswa").innerHTML = h || `<p class="text-slate-400 text-sm col-span-full">Belum ada ujian aktif untuk kelas Anda.</p>`;
     });
 }
 
