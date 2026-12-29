@@ -12,21 +12,54 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0f172a">
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
-    .glass { background: white; border-radius: 16px; border: 1px solid #e2e8f0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f1f5f9; }
+    .glass { background: white; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05); }
     .hidden { display: none; }
     input, select, textarea { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; padding: 10px !important; width: 100%; font-size: 14px; background-color: #ffffff; }
-    input:focus, select:focus, textarea:focus { border-color: #2563eb !important; outline: none; }
-    
-    .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 12px; color: #64748b; font-weight: 600; transition: all 0.3s; cursor: pointer; margin-bottom: 5px; font-size: 14px; }
-    .nav-link:hover { background: #eff6ff; color: #2563eb; }
-    .nav-link.active { background: #2563eb; color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    input:focus, select:focus, textarea:focus { border-color: #2563eb !important; outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    /* === STYLE SIDEBAR & MENU BARU === */
+    #sidebarMenu {
+      background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+      border-right: 1px solid rgba(99, 102, 241, 0.3);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.25);
+    }
+    #labelRoleAdmin {
+      color: #67e8f9 !important;
+      opacity: 0.9;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      color: #cbd5e1;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background: rgba(99, 102, 241, 0.2);
+      color: #ffffff;
+      border-color: rgba(129, 140, 248, 0.35);
+      transform: translateX(4px);
+    }
+    .nav-link.active {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #06b6d4 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.55);
+    }
 
     #cam-container { position: fixed; bottom: 20px; right: 20px; width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 3px solid #2563eb; z-index: 100; background: #000; display: none; }
     #cam-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
@@ -57,15 +90,12 @@
     </div>
 </div>
 
-<!-- LOGIN PAGE (NEW: GRADIENT COLOR STYLE - MENARIK & COCOK) -->
+<!-- LOGIN PAGE -->
 <div id="loginPage" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-tr from-slate-100 via-slate-50 to-blue-50 p-4">
     <div class="bg-white/90 backdrop-blur-md border border-slate-200/80 p-8 w-full max-w-md rounded-3xl shadow-2xl text-center relative overflow-hidden">
-        
-        <!-- Ornamen estetik di latar belakang card login -->
         <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/5 rounded-full blur-xl"></div>
         <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-xl"></div>
 
-        <!-- Wadah Logo dengan Kontras Bayangan Tinggi -->
         <div class="relative w-24 h-24 mx-auto mb-5 rounded-full p-1 bg-white shadow-lg border-2 border-blue-500/20">
             <img src="https://i.ibb.co.com/mFgXrSxR/White-and-Blue-Illustrative-Class-Logo.jpg" class="w-full h-full rounded-full object-cover">
         </div>
@@ -90,18 +120,18 @@
 
 <!-- DASHBOARD UTAMA -->
 <div id="mainDashboard" class="hidden">
-    <nav class="bg-white border-b p-4 sticky top-0 z-40 shadow-sm">
+    <nav class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border-b border-indigo-500/30 p-4 sticky top-0 z-40 shadow-lg">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <img src="https://i.ibb.co.com/mFgXrSxR/White-and-Blue-Illustrative-Class-Logo.jpg" class="w-8 h-8 rounded-full border border-slate-200">
-                <span class="font-bold text-slate-800 tracking-wide text-sm">CBT MULTI_SEKOLAH FAUTMOLO</span>
+            <div class="flex items-center gap-3">
+                <img src="https://i.ibb.co.com/mFgXrSxR/White-and-Blue-Illustrative-Class-Logo.jpg" class="w-9 h-9 rounded-full border-2 border-cyan-400/50 shadow">
+                <span class="font-bold text-white tracking-wide text-sm">CBT MULTI_SEKOLAH FAUTMOLO</span>
             </div>
             <div class="flex items-center gap-4">
                 <div class="text-right hidden md:block">
-                    <p id="userNama" class="text-xs font-bold uppercase"></p>
-                    <p id="userLembaga" class="text-[10px] text-blue-600 font-bold uppercase"></p>
+                    <p id="userNama" class="text-xs font-bold uppercase text-white"></p>
+                    <p id="userLembaga" class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider"></p>
                 </div>
-                <button onclick="location.reload()" class="bg-red-50 text-red-600 px-4 py-2 rounded-xl text-xs font-bold border border-red-100">KELUAR</button>
+                <button onclick="location.reload()" class="bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white px-4 py-2 rounded-xl text-xs font-bold border border-rose-500/40 transition">KELUAR</button>
             </div>
         </div>
     </nav>
@@ -109,8 +139,8 @@
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row min-h-[calc(100vh-73px)]">
         
         <!-- SIDEBAR NAVIGATION -->
-        <aside id="sidebarMenu" class="w-full md:w-72 bg-white border-r p-6 space-y-2">
-            <p id="labelRoleAdmin" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4 px-4">Menu Navigasi</p>
+        <aside id="sidebarMenu" class="w-full md:w-72 p-6 space-y-2 text-white">
+            <p id="labelRoleAdmin" class="text-[10px] font-bold uppercase tracking-widest mb-4 px-4">Menu Navigasi</p>
             
             <!-- Menu Khusus Super Admin -->
             <div id="menu-sa-dashboard" onclick="showTab('tab-sa-dashboard')" class="nav-link hidden">
@@ -381,6 +411,7 @@ let pendingExam = null;
 let currentFolderFoto = "";
 let isExamRunning = false;
 let currentUserData = null; 
+let currentMonitorKey = null;
 let nomorRuang = localStorage.getItem("nomor_ruang_ujian");
 let urlSekarang = window.location.href;
 
@@ -397,7 +428,8 @@ if (!urlSekarang.includes("?")) {
 
 window.showTab = function(tabId) {
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
-    document.getElementById(tabId).classList.remove('hidden');
+    const target = document.getElementById(tabId);
+    if(target) target.classList.remove('hidden');
     document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
     
     const elem = document.querySelector(`[onclick="showTab('${tabId}')"]`);
@@ -406,7 +438,7 @@ window.showTab = function(tabId) {
 
 function mntFull() {
     const elem = document.documentElement;
-    if (elem.requestFullscreen) { elem.requestFullscreen(); }
+    if (elem.requestFullscreen) { elem.requestFullscreen().catch(() => {}); }
 }
 
 document.addEventListener("visibilitychange", () => {
@@ -455,7 +487,7 @@ window.prosesLogin = async function() {
     const snapProktor = await get(ref(db, "proktor_cbt"));
     let foundProktor = null;
     Object.entries(snapProktor.val() || {}).forEach(([key, p]) => {
-        if(p.username.toUpperCase() === no && p.password === ps) { foundProktor = p; }
+        if((p.username || "").toUpperCase() === no && p.password === ps) { foundProktor = p; }
     });
 
     if(foundProktor) {
@@ -466,7 +498,7 @@ window.prosesLogin = async function() {
     
     const snapSiswa = await get(ref(db, "siswa_cbt"));
     let foundSiswa = null;
-    Object.values(snapSiswa.val() || {}).forEach(s => { if(s.noPeserta.toUpperCase() === no && s.password === ps) foundSiswa = s; });
+    Object.values(snapSiswa.val() || {}).forEach(s => { if((s.noPeserta || "").toUpperCase() === no && s.password === ps) foundSiswa = s; });
     
     if(foundSiswa) { 
         currentUserData = foundSiswa; currentUserData.role = "siswa";
@@ -489,345 +521,331 @@ function renderUI(nama, lembaga, role) {
         document.getElementById("menu-sa-monitoring").classList.remove("hidden");
         document.getElementById("menu-sa-foto").classList.remove("hidden");
         showTab('tab-sa-dashboard');
-        initSuperAdminEngine();
+        loadSuperAdminData();
     } else if(role === "proktor") {
         document.getElementById("menu-pr-biodata").classList.remove("hidden");
         document.getElementById("menu-pr-ujian").classList.remove("hidden");
         document.getElementById("menu-pr-monitoring").classList.remove("hidden");
         document.getElementById("menu-pr-pengaturan").classList.remove("hidden");
         showTab('tab-pr-biodata');
-        initProktorEngine();
+        loadProktorData();
     } else {
-        document.getElementById("siswaSection").classList.remove("hidden");
         document.getElementById("sidebarMenu").classList.add("hidden");
-        loadSiswaData(lembaga);
+        document.getElementById("siswaSection").classList.remove("hidden");
+        loadSiswaExams();
     }
 }
 
-function initSuperAdminEngine() {
+// ===== SUPER ADMIN FUNCTIONS =====
+function loadSuperAdminData() {
     onValue(ref(db, "proktor_cbt"), snap => {
-        const count = snap.exists() ? Object.keys(snap.val()).length : 0;
-        document.getElementById("widget-total-proktor").innerText = count;
+        const val = snap.val() || {};
+        document.getElementById("widget-total-proktor").innerText = Object.keys(val).length;
         let h = "";
-        Object.entries(snap.val() || {}).forEach(([key, p]) => {
-            h += `<tr class="border-b">
-                <td class="p-3 font-bold text-slate-700">${p.username}</td>
-                <td class="p-3 font-mono">${p.password}</td>
-                <td class="p-3 text-indigo-600 font-bold">TINGKAT ${p.lembaga}</td>
-                <td class="p-3"><button onclick="delProktor('${key}')" class="text-red-500 font-bold">Hapus</button></td>
+        Object.entries(val).forEach(([k, p]) => {
+            h += `<tr class="border-b hover:bg-slate-50">
+                <td class="p-3 font-bold text-slate-800">${p.username}</td>
+                <td class="p-3 text-slate-500">${p.password}</td>
+                <td class="p-3 font-bold text-indigo-600">${p.lembaga}</td>
+                <td class="p-3"><button onclick="hapusRef('proktor_cbt/${k}')" class="text-red-500 font-bold hover:underline">Hapus</button></td>
             </tr>`;
         });
         document.getElementById("listProktorTable").innerHTML = h;
     });
 
     onValue(ref(db, "siswa_cbt"), snap => {
-        document.getElementById("widget-total-siswa").innerText = snap.exists() ? Object.keys(snap.val()).length : 0;
+        document.getElementById("widget-total-siswa").innerText = Object.keys(snap.val() || {}).length;
     });
 
-    onValue(ref(db, "monitoring"), snap => {
-        let liveCount = 0;
-        if(snap.exists()) {
-            Object.values(snap.val()).forEach(m => { if(m.status === "SEDANG MENGERJAKAN") liveCount++; });
-        }
-        document.getElementById("widget-siswa-aktif").innerText = liveCount;
-        loadMonitoringDataSA();
-    });
-
-    onValue(ref(db, "administrasi_sekolah"), snap => {
-        const data = snap.val() || {};
-        const listLembaga = ["SD", "SMP", "SMA"];
+    onValue(ref(db, "administrasi"), snap => {
+        const val = snap.val() || {};
+        const jenjangList = ["SD", "SMP", "SMA"];
         let h = "";
-        listLembaga.forEach(lemb => {
-            const conf = data[lemb];
-            if(conf && conf.namaSekolah && conf.kepalaSekolah && conf.pengawas) {
-                let namaPengawasTabel = conf.pengawas.replace(/\n/g, " | ");
-                h += `<tr class="border-b bg-white hover:bg-slate-50">
-                    <td class="p-3 font-bold text-slate-700">TINGKAT ${lemb}</td>
-                    <td class="p-3 font-medium text-slate-600">${conf.namaSekolah}</td>
-                    <td class="p-3 text-slate-500">${conf.kepalaSekolah}</td>
-                    <td class="p-3 text-slate-500 max-w-xs truncate" title="${conf.pengawas}">${namaPengawasTabel}</td>
-                    <td class="p-3"><span class="bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-bold">🟢 PROFILE LENGKAP</span></td>
-                </tr>`;
-            } else {
-                h += `<tr class="border-b bg-white hover:bg-slate-50">
-                    <td class="p-3 font-bold text-red-500">TINGKAT ${lemb}</td>
-                    <td class="p-3 text-slate-400 italic">Belum setting nama resmi</td>
-                    <td class="p-3 text-slate-400 italic">-</td>
-                    <td class="p-3 text-slate-400 italic">-</td>
-                    <td class="p-3"><span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-[10px] font-bold">🔴 BELUM LENGKAP</span></td>
-                </tr>`;
-            }
+        jenjangList.forEach(j => {
+            const d = val[j] || {};
+            const lengkap = d.namaSekolah && d.kepsek;
+            h += `<tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-blue-600">${j}</td>
+                <td class="p-3">${d.namaSekolah || '-'}</td>
+                <td class="p-3">${d.kepsek || '-'}</td>
+                <td class="p-3 whitespace-pre-line">${d.pengawas || '-'}</td>
+                <td class="p-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${lengkap ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${lengkap ? 'SIAP' : 'BELUM LENGKAP'}</span></td>
+            </tr>`;
         });
         document.getElementById("tableKesiapanSekolah").innerHTML = h;
     });
+
+    loadMonitoringDataSA();
 }
 
+window.addProktor = () => {
+    const username = document.getElementById("p_user").value.trim().toUpperCase();
+    const password = document.getElementById("p_pass").value.trim();
+    const lembaga = document.getElementById("p_lembaga").value;
+    if(!username || !password) return alert("Lengkapi Username dan Password!");
+    push(ref(db, "proktor_cbt"), { username, password, lembaga });
+    document.getElementById("p_user").value = "";
+    document.getElementById("p_pass").value = "";
+    alert("Akun Proktor berhasil ditambahkan!");
+};
+
 window.loadMonitoringDataSA = () => {
-    const filter = document.getElementById("filterSekolahMonitoring").value;
-    get(ref(db, "monitoring")).then(snap => {
-        let h = "";
+    const filter = document.getElementById("filterSekolahMonitoring")?.value || "SEMUA";
+    onValue(ref(db, "monitoring_cbt"), snap => {
+        let h = ""; let aktif = 0;
         Object.values(snap.val() || {}).forEach(m => {
+            if(m.status === "MENGERJAKAN") aktif++;
             if(filter !== "SEMUA" && m.lembaga !== filter) return;
-            const isSelesai = m.status === "SELESAI";
-            h += `<tr class="border-b">
-                <td class="p-3 font-bold text-slate-700">${m.nama}</td>
-                <td class="p-3 text-blue-600 font-bold">${m.lembaga}</td>
-                <td class="p-3 font-mono font-bold text-slate-500">Meja ${m.meja}</td>
-                <td class="p-3 text-slate-600">${m.mapel}</td>
-                <td class="p-3 font-mono text-blue-600">${m.mulai}</td>
-                <td class="p-3 font-mono text-emerald-600">${m.selesai}</td>
-                <td class="p-3"><span class="px-2 py-1 rounded-full font-bold text-[9px] ${isSelesai ? 'bg-emerald-100 text-emerald-600' : 'bg-orange-100 text-orange-600 animate-pulse'}">${m.status}</span></td>
+            h += `<tr class="border-b hover:bg-slate-50">
+                <td class="p-3 font-bold">${m.nama || '-'}</td>
+                <td class="p-3 text-blue-600 font-bold">${m.lembaga || '-'}</td>
+                <td class="p-3">${m.meja || '-'}</td>
+                <td class="p-3">${m.mapel || '-'}</td>
+                <td class="p-3">${m.mulai || '-'}</td>
+                <td class="p-3">${m.selesai || '-'}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status === 'SELESAI' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${m.status || '-'}</span></td>
             </tr>`;
         });
-        document.getElementById("monitoringTableSA").innerHTML = h || "<tr><td colspan='7' class='p-4 text-center text-slate-400'>Tidak ditemukan data ujian aktif.</td></tr>";
+        document.getElementById("widget-siswa-aktif").innerText = aktif;
+        document.getElementById("monitoringTableSA").innerHTML = h;
     });
 };
 
-window.addProktor = () => {
-    const user = document.getElementById("p_user").value.trim();
-    const pass = document.getElementById("p_pass").value.trim();
-    const lemb = document.getElementById("p_lembaga").value;
-    if(!user || !pass) return alert("Form wajib terisi!");
-    push(ref(db, "proktor_cbt"), { username: user, password: pass, lembaga: lemb });
-    document.getElementById("p_user").value = ""; document.getElementById("p_pass").value = "";
-    alert("Akun Proktor Tersimpan!");
-};
-window.delProktor = (k) => confirm("Hapus akun proktor?") && remove(ref(db, `proktor_cbt/${k}`));
-
-function initProktorEngine() {
+// ===== PROKTOR FUNCTIONS =====
+function loadProktorData() {
     const lemb = currentUserData.lembaga;
-    get(ref(db, "administrasi_sekolah/" + lemb)).then(snap => {
-        if(snap.exists()){
-            const d = snap.val();
-            document.getElementById("adm_nama_sekolah").value = d.namaSekolah || "";
-            document.getElementById("adm_lokasi").value = d.lokasi || "";
-            document.getElementById("adm_alamat").value = d.alamat || "";
-            document.getElementById("adm_kepsek").value = d.kepalaSekolah || "";
-            document.getElementById("adm_pengawas").value = d.pengawas || "";
-            document.getElementById("adm_proktor").value = d.proktor || "";
-        }
-    });
 
     onValue(ref(db, "siswa_cbt"), snap => {
         let h = "";
-        Object.entries(snap.val() || {}).forEach(([key, s]) => {
-            if(s.lembaga !== lemb) return;
-            h += `<tr class="border-b">
-                <td class="p-3 font-bold text-blue-600">${s.lembaga}</td>
-                <td class="p-3 font-mono">${s.noPeserta}</td>
-                <td class="p-3 uppercase">${s.nama}</td>
-                <td class="p-3">${s.password}</td>
-                <td class="p-3">${s.foto ? '✅ Link' : '📸 Auto'}</td>
-                <td class="p-3"><button onclick="delSiswa('${key}')" class="text-red-500 font-bold">Hapus</button></td>
-            </tr>`;
+        Object.entries(snap.val() || {}).forEach(([k, s]) => {
+            if(s.lembaga === lemb) {
+                h += `<tr class="border-b hover:bg-slate-50">
+                    <td class="p-3 font-bold text-blue-600">${s.lembaga}</td>
+                    <td class="p-3 font-mono">${s.noPeserta}</td>
+                    <td class="p-3 font-semibold">${s.nama}</td>
+                    <td class="p-3 text-slate-500">${s.password}</td>
+                    <td class="p-3 text-xs">${s.foto ? '✅ Custom' : '📷 Auto'}</td>
+                    <td class="p-3"><button onclick="hapusRef('siswa_cbt/${k}')" class="text-red-500 font-bold hover:underline">Hapus</button></td>
+                </tr>`;
+            }
         });
         document.getElementById("listSiswaTable").innerHTML = h;
     });
 
-    onValue(ref(db, "soal_cbt"), snap => {
+    onValue(ref(db, "exams_cbt"), snap => {
         let h = "";
-        Object.entries(snap.val() || {}).forEach(([key, e]) => {
-            if(e.lembaga !== lemb) return;
-            const isAktif = e.status === 'aktif';
-            h += `<div class="p-4 bg-white border rounded-2xl shadow-sm border-l-4 ${isAktif ? 'border-green-500' : 'border-slate-300'}">
-                <div class="flex justify-between"><p class="text-[10px] font-bold text-slate-400 uppercase">KELAS ${e.kelas}</p><span class="text-[9px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-bold">TKN: ${e.token}</span></div>
-                <p class="font-bold text-sm mt-1">${e.mapel}</p>
-                <div class="flex gap-2 mt-4">
-                    <button onclick="toggleExam('${key}', '${e.status}')" class="text-[10px] px-3 py-1 rounded-full font-bold ${isAktif ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-500'}">${isAktif ? 'AKTIF' : 'NONAKTIF'}</button>
-                    <button onclick="printBA_Mapel('${e.mapel}', '${e.lembaga}')" class="text-[10px] bg-blue-100 text-blue-600 px-3 py-1 rounded-full font-bold">📜 BERITA ACARA</button>
-                    <button onclick="delExam('${key}')" class="text-[10px] text-red-500 font-bold ml-auto hover:underline">HAPUS</button>
-                </div>
-            </div>`;
+        Object.entries(snap.val() || {}).forEach(([k, e]) => {
+            if(e.lembaga === lemb) {
+                h += `<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
+                    <div class="flex justify-between items-start">
+                        <span class="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded">${e.kelas || 'UMUM'}</span>
+                        <button onclick="hapusRef('exams_cbt/${k}')" class="text-red-500 text-xs font-bold">Hapus</button>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm">${e.mapel}</h4>
+                    <p class="text-[11px] font-mono text-slate-500">TOKEN: <b class="text-blue-600">${e.token}</b></p>
+                </div>`;
+            }
         });
         document.getElementById("adminExamList").innerHTML = h;
     });
 
-    onValue(ref(db, "monitoring"), snap => {
+    onValue(ref(db, "monitoring_cbt"), snap => {
         let h = "";
         Object.values(snap.val() || {}).forEach(m => {
-            if(m.lembaga !== lemb) return;
-            const isSelesai = m.status === "SELESAI";
-            h += `<tr class="border-b">
-                <td class="p-3 font-bold text-slate-700">${m.nama}</td>
-                <td class="p-3 font-mono text-slate-500">Meja ${m.meja}</td>
-                <td class="p-3">${m.mapel}</td>
-                <td class="p-3 font-mono text-blue-600">${m.mulai}</td>
-                <td class="p-3 font-mono text-emerald-600">${m.selesai}</td>
-                <td class="p-3"><span class="px-2 py-1 rounded-full font-bold text-[9px] ${isSelesai ? 'bg-emerald-100 text-emerald-600' : 'bg-orange-100 text-orange-600 animate-pulse'}">${m.status}</span></td>
-            </tr>`;
+            if(m.lembaga === lemb) {
+                h += `<tr class="border-b hover:bg-slate-50">
+                    <td class="p-3 font-bold">${m.nama || '-'}</td>
+                    <td class="p-3">${m.meja || '-'}</td>
+                    <td class="p-3">${m.mapel || '-'}</td>
+                    <td class="p-3">${m.mulai || '-'}</td>
+                    <td class="p-3">${m.selesai || '-'}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status === 'SELESAI' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${m.status || '-'}</span></td>
+                </tr>`;
+            }
         });
-        document.getElementById("monitoringTableProktor").innerHTML = h || "<tr><td colspan='6' class='p-4 text-center text-slate-400'>Belum ada siswa memulai ujian.</td></tr>";
+        document.getElementById("monitoringTableProktor").innerHTML = h;
+    });
+
+    onValue(ref(db, `administrasi/${lemb}`), snap => {
+        const d = snap.val() || {};
+        document.getElementById("adm_nama_sekolah").value = d.namaSekolah || "";
+        document.getElementById("adm_lokasi").value = d.lokasi || "";
+        document.getElementById("adm_alamat").value = d.alamat || "";
+        document.getElementById("adm_kepsek").value = d.kepsek || "";
+        document.getElementById("adm_proktor").value = d.proktor || "";
+        document.getElementById("adm_pengawas").value = d.pengawas || "";
     });
 }
 
-window.saveAdministrasi = () => {
-    const dataAdmin = {
-        namaSekolah: document.getElementById("adm_nama_sekolah").value.trim(),
-        lokasi: document.getElementById("adm_lokasi").value.trim(),
-        alamat: document.getElementById("adm_alamat").value.trim(),
-        kepalaSekolah: document.getElementById("adm_kepsek").value.trim(),
-        pengawas: document.getElementById("adm_pengawas").value.trim(),
-        proktor: document.getElementById("adm_proktor").value.trim()
-    };
-    set(ref(db, "administrasi_sekolah/" + currentUserData.lembaga), dataAdmin).then(() => alert("Profil cetak sekolah disinkronkan!"));
-};
-
 window.addSiswa = () => {
-    const data = {
-        lembaga: currentUserData.lembaga,
-        noPeserta: document.getElementById("s_no").value.trim(),
-        nama: document.getElementById("s_nama").value.trim(),
-        password: document.getElementById("s_pass").value.trim(),
-        foto: document.getElementById("s_foto").value.trim() || ""
-    };
-    if(!data.noPeserta || !data.nama) return alert("Lengkapi!");
-    push(ref(db, "siswa_cbt"), data);
-    ["s_no", "s_nama", "s_pass", "s_foto"].forEach(id => document.getElementById(id).value = "");
-    alert("Siswa didaftarkan!");
+    const noPeserta = document.getElementById("s_no").value.trim().toUpperCase();
+    const nama = document.getElementById("s_nama").value.trim().toUpperCase();
+    const password = document.getElementById("s_pass").value.trim();
+    const foto = document.getElementById("s_foto").value.trim();
+    if(!noPeserta || !nama || !password) return alert("Lengkapi No. Peserta, Nama, dan Password!");
+    push(ref(db, "siswa_cbt"), { noPeserta, nama, password, foto, lembaga: currentUserData.lembaga });
+    document.getElementById("s_no").value = "";
+    document.getElementById("s_nama").value = "";
+    document.getElementById("s_pass").value = "";
+    document.getElementById("s_foto").value = "";
 };
 
 window.saveExam = () => {
-    const data = {
-        lembaga: currentUserData.lembaga,
-        kelas: document.getElementById("exam_kelas").value.trim(),
-        mapel: document.getElementById("exam_mapel").value.trim(),
-        link: document.getElementById("exam_link").value.trim(),
-        token: document.getElementById("exam_token").value.trim().toUpperCase(),
-        status: "nonaktif"
-    };
-    push(ref(db, "soal_cbt"), data);
-    ["exam_kelas", "exam_mapel", "exam_link", "exam_token"].forEach(id => document.getElementById(id).value = "");
-    alert("Soal diterbitkan!");
+    const kelas = document.getElementById("exam_kelas").value.trim().toUpperCase();
+    const mapel = document.getElementById("exam_mapel").value.trim().toUpperCase();
+    const link = document.getElementById("exam_link").value.trim();
+    const token = document.getElementById("exam_token").value.trim().toUpperCase();
+    if(!mapel || !link || !token) return alert("Lengkapi Mapel, Link G-Form, dan Token!");
+    push(ref(db, "exams_cbt"), { kelas, mapel, link, token, lembaga: currentUserData.lembaga });
+    document.getElementById("exam_kelas").value = "";
+    document.getElementById("exam_mapel").value = "";
+    document.getElementById("exam_link").value = "";
+    document.getElementById("exam_token").value = "";
+    alert("Link ujian berhasil dipublikasikan!");
 };
 
-window.delSiswa = (k) => confirm("Hapus?") && remove(ref(db, `siswa_cbt/${k}`));
-window.delExam = (k) => confirm("Hapus?") && remove(ref(db, `soal_cbt/${k}`));
-window.toggleExam = (key, cur) => update(ref(db, `soal_cbt/${key}`), { status: cur === 'aktif' ? 'nonaktif' : 'aktif' });
+window.saveAdministrasi = () => {
+    const data = {
+        namaSekolah: document.getElementById("adm_nama_sekolah").value.trim().toUpperCase(),
+        lokasi: document.getElementById("adm_lokasi").value.trim().toUpperCase(),
+        alamat: document.getElementById("adm_alamat").value.trim(),
+        kepsek: document.getElementById("adm_kepsek").value.trim(),
+        proktor: document.getElementById("adm_proktor").value.trim(),
+        pengawas: document.getElementById("adm_pengawas").value.trim()
+    };
+    set(ref(db, `administrasi/${currentUserData.lembaga}`), data);
+    alert("Pengaturan administrasi sekolah tersimpan!");
+};
 
-function loadSiswaData(lembSiswa) {
-    onValue(ref(db, "soal_cbt"), snap => {
-        let h = ""; 
-        Object.values(snap.val() || {}).forEach(e => {
-            if(e.status === 'aktif' && e.lembaga === lembSiswa) {
-                h += `<div onclick="siapkanUjian('${e.link}', '${e.mapel}', '${e.token}')" class="glass p-6 cursor-pointer border-l-4 border-blue-600 hover:bg-blue-50 transition">
-                    <p class="text-[10px] font-bold text-blue-500 uppercase">${e.lembaga} - KELAS ${e.kelas}</p>
-                    <h4 class="text-xl font-bold">${e.mapel}</h4>
-                    <p class="text-xs text-slate-400 mt-1">Gunakan token proktor</p>
+window.printKartu = async () => {
+    const lemb = currentUserData.lembaga;
+    const admSnap = await get(ref(db, `administrasi/${lemb}`));
+    const adm = admSnap.val() || {};
+    const siswaSnap = await get(ref(db, "siswa_cbt"));
+    let html = "";
+    Object.values(siswaSnap.val() || {}).forEach(s => {
+        if(s.lembaga === lemb) {
+            const fotoUrl = s.foto || (currentFolderFoto ? (currentFolderFoto.endsWith('/') ? currentFolderFoto : currentFolderFoto + '/') + s.noPeserta + ".jpg" : "");
+            html += `<div class="card-print" style="border:2px solid #000; padding:12px; width:48%; float:left; margin:1%; font-family:Arial,sans-serif; background:#fff; box-sizing:border-box;">
+                <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:8px;">
+                    <div style="font-size:12px; font-weight:bold;">${adm.namaSekolah || 'CBT ' + lemb}</div>
+                    <div style="font-size:9px;">${adm.alamat || 'KECAMATAN FAUTMOLO'}</div>
+                </div>
+                <table style="font-size:10px; width:100%;">
+                    <tr><td width="35%">No. Peserta</td><td>: <b>${s.noPeserta}</b></td></tr>
+                    <tr><td>Nama</td><td>: <b>${s.nama}</b></td></tr>
+                    <tr><td>Password</td><td>: <b>${s.password}</b></td></tr>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px;">
+                    <div style="width:65px; height:80px; border:1px solid #000; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:8px;">
+                        ${fotoUrl ? `<img src="${fotoUrl}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';">` : '3x4'}
+                    </div>
+                    <div style="text-align:center; font-size:9px;">
+                        ${adm.lokasi || 'FAUTMOLO'}<br>Kepala Sekolah,<br><br><br>
+                        <b><u>${adm.kepsek || '....................'}</u></b>
+                    </div>
+                </div>
+            </div>`;
+        }
+    });
+    const pa = document.getElementById("printArea");
+    pa.innerHTML = html;
+    pa.classList.remove("hidden");
+    setTimeout(() => { window.print(); pa.classList.add("hidden"); }, 500);
+};
+
+// ===== SISWA FUNCTIONS =====
+function loadSiswaExams() {
+    onValue(ref(db, "exams_cbt"), snap => {
+        let h = "";
+        Object.entries(snap.val() || {}).forEach(([k, e]) => {
+            if(e.lembaga === currentUserData.lembaga) {
+                h += `<div class="glass p-6 border-t-4 border-blue-600 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full">${e.kelas || 'UMUM'}</span>
+                        <h4 class="font-bold text-lg text-slate-800 mt-3">${e.mapel}</h4>
+                    </div>
+                    <button onclick='bukaModalToken(${JSON.stringify(e)})' class="mt-6 w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow">KERJAKAN UJIAN</button>
                 </div>`;
             }
         });
-        document.getElementById("gridUjianSiswa").innerHTML = h || "<p class='p-8 text-slate-400 text-center col-span-full'>Tidak ada jadwal ujian aktif.</p>";
+        document.getElementById("gridUjianSiswa").innerHTML = h || `<p class="text-slate-400 text-sm">Belum ada ujian aktif.</p>`;
     });
 }
 
-window.siapkanUjian = (url, mapel, token) => {
-    pendingExam = { url, mapel, token };
-    document.getElementById("tokenMapelTitle").innerText = mapel;
+window.bukaModalToken = (exam) => {
+    pendingExam = exam;
+    document.getElementById("tokenMapelTitle").innerText = exam.mapel;
     document.getElementById("inputTokenSiswa").value = "";
     document.getElementById("modalToken").classList.remove("hidden");
 };
 
-window.batalBukaUjian = () => { document.getElementById("modalToken").classList.add("hidden"); pendingExam = null; };
+window.batalBukaUjian = () => {
+    pendingExam = null;
+    document.getElementById("modalToken").classList.add("hidden");
+};
 
 window.verifikasiToken = () => {
-    if(document.getElementById("inputTokenSiswa").value.trim().toUpperCase() === pendingExam.token) {
-        document.getElementById("modalToken").classList.add("hidden"); mntFull(); jalankanUjian(pendingExam.url, pendingExam.mapel);
-    } else { alert("Token Ruang Salah!"); }
+    const inp = document.getElementById("inputTokenSiswa").value.trim().toUpperCase();
+    if(!pendingExam) return;
+    if(inp !== (pendingExam.token || "").toUpperCase()) return alert("Token salah!");
+    document.getElementById("modalToken").classList.add("hidden");
+    mulaiUjian(pendingExam);
 };
 
-async function jalankanUjian(url, mapel) {
-    try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        document.getElementById('cam-video').srcObject = stream;
-        document.getElementById('cam-container').style.display = 'block';
-        document.getElementById("mapelAktif").innerText = mapel;
-        document.getElementById("frameUjian").classList.remove("hidden");
-        
-        let cleanUrl = url.trim();
-        if (cleanUrl.includes("/viewform")) { cleanUrl = cleanUrl.split("/viewform")[0] + "/viewform"; }
-        let linkIsolasi = cleanUrl + "?embedded=true&entry.0=" + nomorRuang + "&rand=" + Math.random();
-        
-        document.getElementById("iframeBox").innerHTML = `<iframe src="${linkIsolasi}" class="w-full h-full border-0"></iframe>`;
-        isExamRunning = true; 
+function mulaiUjian(exam) {
+    isExamRunning = true;
+    mntFull();
+    document.getElementById("mapelAktif").innerText = exam.mapel;
+    document.getElementById("iframeBox").innerHTML = `<iframe src="${exam.link}" class="w-full h-[calc(100vh-52px)] border-0"></iframe>`;
+    document.getElementById("frameUjian").classList.remove("hidden");
 
-        set(ref(db, `monitoring/${currentUserData.noPeserta}`), {
-            nama: currentUserData.nama, lembaga: currentUserData.lembaga, meja: nomorRuang, mapel: mapel,
-            mulai: new Date().toLocaleTimeString('id-ID'), selesai: "-", status: "SEDANG MENGERJAKAN"
-        });
-
-        let totalDetik = 105 * 60; clearInterval(examInterval);
-        examInterval = setInterval(() => {
-            totalDetik--;
-            let jam = Math.floor(totalDetik / 3600), menit = Math.floor((totalDetik % 3600) / 60), detik = totalDetik % 60;
-            document.getElementById("timerDisplay").innerText = `${String(jam).padStart(2,'0')}:${String(menit).padStart(2,'0')}:${String(detik).padStart(2,'0')}`;
-            if(totalDetik <= 0) forceTutupUjian();
-        }, 1000);
-    } catch (e) { alert("Sistem mendeteksi pemblokiran kamera pengawas!"); }
-}
-
-window.tutupUjian = () => confirm("Akhiri sesi pengerjaan?") && forceTutupUjian();
-
-function forceTutupUjian() {
-    if(isExamRunning) { update(ref(db, `monitoring/${currentUserData.noPeserta}`), { selesai: new Date().toLocaleTimeString('id-ID'), status: "SELESAI" }); }
-    isExamRunning = false; clearInterval(examInterval);
-    const v = document.getElementById('cam-video'); if(v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());
-    document.getElementById('cam-container').style.display = 'none';
-    document.getElementById("frameUjian").classList.add("hidden"); document.getElementById("iframeBox").innerHTML = "";
-}
-
-window.printBA_Mapel = async (mapel, lembaga) => {
-    let d = {}; const snap = await get(ref(db, "administrasi_sekolah/" + lembaga)); if(snap.exists()) d = snap.val();
-    const snapS = await get(ref(db, "siswa_cbt")); const dataSiswa = Object.values(snapS.val() || {}).filter(s => s.lembaga === lembaga);
-    let pengawasFormatCetak = d.pengawas ? d.pengawas.replace(/\n/g, "<br>") : "......................";
-
-    let html = `<div style="padding:40px; font-family:'Times New Roman'; background:white; color:black;">
-        <div style="display:flex; align-items:center; border-bottom:4px double #000; padding-bottom:10px; margin-bottom:20px;">
-            <img src="https://i.ibb.co.com/mFgXrSxR/White-and-Blue-Illustrative-Class-Logo.jpg" style="width:70px; height:70px; border-radius:50%; margin-right:20px; border:1px solid #cbd5e1;">
-            <div style="text-align:center; flex-grow:1;">
-                <h2 style="margin:0; font-size:14px;">YAYASAN PENDIDIKAN REFORMASI NOELBAKI</h2>
-                <h1 style="margin:0; font-size:16px; font-weight:bold;">${d.namaSekolah || (lembaga + ' REFORMASI PLUS FAUTMOLO')}</h1>
-                <p style="margin:0; font-size:11px;">${d.alamat || 'Kecamatan Fautmolo, Kabupaten TTS'}</p>
-            </div>
-        </div>
-        <center><h3 style="text-decoration:underline; font-size:15px; font-weight:bold; margin-top:10px;">BERITA ACARA PELAKSANAAN UJIAN CBT</h3></center>
-        <p style="font-size:13px; text-align:justify; margin-top:20px;">Pada hari ini telah diselenggarakan ujian online mata pelajaran <b>${mapel}</b> pada tingkat ${lembaga} dengan rincian total daftar peserta terverifikasi sistem sejumlah <b>${dataSiswa.length}</b> siswa.</p>
-        <div style="display:flex; justify-content:space-between; margin-top:80px; font-size:13px; text-align:left;">
-            <div style="width:40%;">Pengawas Ruang:<br><br><b style="line-height:1.6;">${pengawasFormatCetak}</b></div>
-            <div style="width:40%; text-align:center;">Proktor Pelaksana,<br><br><br><br><b>( ${d.proktor || '......................'} )</b></div>
-        </div>
-    </div>`;
-    document.getElementById("printArea").innerHTML = html; document.getElementById("printArea").classList.remove("hidden");
-    setTimeout(() => { window.print(); document.getElementById("printArea").classList.add("hidden"); }, 500);
-};
-
-window.printKartu = async () => {
-    const snap = await get(ref(db, "siswa_cbt")); const snapAdmin = await get(ref(db, "administrasi_sekolah"));
-    const listAdm = snapAdmin.val() || {}; let html = "";
-    Object.values(snap.val() || {}).forEach(s => {
-        if(s.lembaga !== currentUserData.lembaga) return;
-        let linkFotoFinal = s.foto; if(!linkFotoFinal && currentFolderFoto) linkFotoFinal = (currentFolderFoto.endsWith('/') ? currentFolderFoto : currentFolderFoto + '/') + s.noPeserta + ".jpeg";
-        const config = listAdm[s.lembaga] || {};
-        html += `<div class="card-print" style="border:2px solid #000; padding:10px; width:48%; float:left; margin:1%; height:260px; box-sizing:border-box; font-family:Arial; background:#fff; position:relative;">
-            <div style="display:flex; align-items:center; border-bottom:3px double #000; padding-bottom:5px; margin-bottom:10px;">
-                <img src="https://i.ibb.co.com/mFgXrSxR/White-and-Blue-Illustrative-Class-Logo.jpg" style="width:40px; height:40px; border-radius:50%; border:1px solid #cbd5e1;">
-                <div style="text-align:center; flex-grow:1; font-size:10px; font-weight:bold;">KARTU PESERTA CBT<br><span style="font-size:9px;">${config.namaSekolah || 'REFORMASI PLUS'}</span></div>
-            </div>
-            <table style="font-size:10px; width:100%; font-weight:bold; line-height:1.4;">
-                <tr><td width="35%">NO PESERTA</td><td>: ${s.noPeserta}</td></tr>
-                <tr><td>NAMA</td><td>: ${s.nama.toUpperCase()}</td></tr>
-                <tr><td>PASS SYSTEM</td><td>: ${s.password}</td></tr>
-            </table>
-            <div style="display:flex; justify-content:space-between; margin-top:15px;">
-                <div style="width:65px; height:80px; border:1px solid #000;"><img src="${linkFotoFinal}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://via.placeholder.com/65x80?text=FOTO'"></div>
-                <div style="text-align:center; width:150px; font-size:8px; font-weight:bold;">
-                    ${config.lokasi || 'FAUTMOLO'}, ............ 2026<br>KEPALA SEKOLAH<br><br><br><br><span style="text-decoration:underline;">${config.kepalaSekolah || 'YASINTHA TUALAKA, S.Pd'}</span>
-                </div>
-            </div>
-        </div>`;
+    const monRef = push(ref(db, "monitoring_cbt"), {
+        nama: currentUserData.nama,
+        lembaga: currentUserData.lembaga,
+        meja: nomorRuang,
+        mapel: exam.mapel,
+        mulai: new Date().toLocaleTimeString('id-ID'),
+        selesai: "-",
+        status: "MENGERJAKAN"
     });
-    document.getElementById("printArea").innerHTML = html; document.getElementById("printArea").classList.remove("hidden");
-    setTimeout(() => { window.print(); document.getElementById("printArea").classList.add("hidden"); }, 500);
+    currentMonitorKey = monRef.key;
+
+    let sisa = 105 * 60;
+    clearInterval(examInterval);
+    examInterval = setInterval(() => {
+        sisa--;
+        const h = String(Math.floor(sisa / 3600)).padStart(2, '0');
+        const m = String(Math.floor((sisa % 3600) / 60)).padStart(2, '0');
+        const s = String(sisa % 60).padStart(2, '0');
+        document.getElementById("timerDisplay").innerText = `${h}:${m}:${s}`;
+        if(sisa <= 0) window.tutupUjian();
+    }, 1000);
+
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+            document.getElementById("cam-video").srcObject = stream;
+            document.getElementById("cam-container").style.display = "block";
+        }).catch(() => {});
+    }
+}
+
+window.tutupUjian = () => {
+    if(!confirm("Yakin sudah selesai mengerjakan ujian?")) return;
+    isExamRunning = false;
+    clearInterval(examInterval);
+    if(currentMonitorKey) {
+        update(ref(db, `monitoring_cbt/${currentMonitorKey}`), {
+            selesai: new Date().toLocaleTimeString('id-ID'),
+            status: "SELESAI"
+        });
+    }
+    document.getElementById("frameUjian").classList.add("hidden");
+    document.getElementById("iframeBox").innerHTML = "";
+    document.getElementById("cam-container").style.display = "none";
 };
+
+window.hapusRef = (path) => { if(confirm("Hapus data ini?")) remove(ref(db, path)); };
 </script>
 </body>
 </html>
